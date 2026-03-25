@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Feedback – InfraConnect</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+  <style>
+    .feedback-page { min-height: 100vh; padding: 8rem 1.5rem 4rem; }
+    .feedback-wrap { max-width: 640px; margin: 0 auto; }
+    .feedback-wrap h1 { font-family: var(--font-display); font-size: 2.5rem; font-weight: 800; letter-spacing: -0.03em; margin-bottom: 0.5rem; }
+    .feedback-wrap .subtitle { color: var(--text2); margin-bottom: 2.5rem; font-size: 1rem; }
+    .form-group { margin-bottom: 1.5rem; }
+    .form-group label { display: block; font-size: 0.85rem; font-weight: 500; color: var(--text2); margin-bottom: 0.5rem; letter-spacing: 0.02em; }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.85rem 1rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus { border-color: rgba(61,157,243,0.5); }
+    .form-group textarea { resize: vertical; min-height: 130px; }
+    .form-group input::placeholder,
+    .form-group textarea::placeholder { color: var(--text3); }
+    .submit-btn {
+      width: 100%;
+      padding: 0.9rem;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: var(--radius);
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s;
+      letter-spacing: 0.01em;
+    }
+    .submit-btn:hover { background: #2d8de3; }
+    .form-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 2.5rem;
+    }
+    .success-msg {
+      display: none;
+      text-align: center;
+      padding: 2rem;
+    }
+    .success-msg .icon { font-size: 3rem; margin-bottom: 1rem; }
+    .success-msg h3 { font-family: var(--font-display); font-size: 1.5rem; margin-bottom: 0.5rem; }
+    .success-msg p { color: var(--text2); }
+    .rating-group { display: flex; gap: 0.5rem; }
+    .rating-btn {
+      flex: 1;
+      padding: 0.6rem;
+      background: transparent;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text2);
+      font-family: var(--font-body);
+      font-size: 1.2rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .rating-btn.active, .rating-btn:hover { background: rgba(61,157,243,0.12); border-color: var(--accent); }
+    .char-count { font-size: 0.75rem; color: var(--text3); text-align: right; margin-top: 0.3rem; }
+    .back-link { display: inline-flex; align-items: center; gap: 0.4rem; color: var(--text2); font-size: 0.9rem; margin-bottom: 2rem; transition: color 0.2s; }
+    .back-link:hover { color: var(--accent); }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="nav-inner">
+      <div class="brand">
+        <span class="brand-icon">◈</span>
+        <span class="brand-name">InfraConnect</span>
+        <span class="brand-tag">SDG 9</span>
+      </div>
+      <ul class="nav-links">
+        <li><a href="index.html#schemes" class="nav-link">Schemes</a></li>
+        <li><a href="index.html#infra" class="nav-link">Infrastructure</a></li>
+        <li><a href="index.html#msme" class="nav-link">MSME</a></li>
+        <li><a href="index.html#resources" class="nav-link">Resources</a></li>
+        <li><a href="feedback.html" class="nav-cta">Feedback</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="hero-bg-grid" style="position:fixed;inset:0;z-index:-1"></div>
+
+  <main class="feedback-page">
+    <div class="feedback-wrap">
+      <a href="index.html" class="back-link">← Back to Portal</a>
+      <h1>Share Your Feedback</h1>
+      <p class="subtitle">Help us improve InfraConnect for every Indian entrepreneur and citizen.</p>
+
+      <div class="form-card">
+        <div id="feedbackForm">
+          <div class="form-group">
+            <label>Your Name</label>
+            <input type="text" id="fname" placeholder="e.g. Priya Sharma" maxlength="80"/>
+          </div>
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" id="femail" placeholder="e.g. priya@email.com"/>
+          </div>
+          <div class="form-group">
+            <label>Feedback Type</label>
+            <select id="ftype">
+              <option value="">Select a type…</option>
+              <option value="bug">🐛 Bug / Error Report</option>
+              <option value="scheme">📋 Missing Scheme / Program</option>
+              <option value="suggestion">💡 Feature Suggestion</option>
+              <option value="data">📊 Incorrect Data</option>
+              <option value="general">💬 General Feedback</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>How would you rate this portal?</label>
+            <div class="rating-group" id="ratingGroup">
+              <button class="rating-btn" data-val="1" title="Poor">😕</button>
+              <button class="rating-btn" data-val="2" title="Fair">😐</button>
+              <button class="rating-btn" data-val="3" title="Good">🙂</button>
+              <button class="rating-btn" data-val="4" title="Great">😊</button>
+              <button class="rating-btn" data-val="5" title="Excellent">🤩</button>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Your Message <span style="color:var(--accent)">*</span></label>
+            <textarea id="fmessage" placeholder="Tell us what's missing, broken, or how we can serve you better…" maxlength="1000" oninput="updateCharCount()"></textarea>
+            <div class="char-count"><span id="charCount">0</span>/1000</div>
+          </div>
+          <button class="submit-btn" onclick="submitFeedback()">Submit Feedback →</button>
+          <p style="font-size:0.75rem;color:var(--text3);text-align:center;margin-top:1rem">
+            Your feedback is stored locally for this demo. In production, connect to <code>feedback.php</code> or a backend API.
+          </p>
+        </div>
+
+        <div class="success-msg" id="successMsg">
+          <div class="icon">🎉</div>
+          <h3>Thank you for your feedback!</h3>
+          <p>We'll review your submission and use it to improve InfraConnect for everyone.</p>
+          <br/>
+          <a href="index.html" class="cta-btn" style="display:inline-block;margin-top:0.5rem">← Back to Portal</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <p>InfraConnect · SDG 9 Project · Built with HTML, CSS &amp; JavaScript</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Rating selection
+    let selectedRating = 0;
+    document.getElementById('ratingGroup').addEventListener('click', e => {
+      const btn = e.target.closest('.rating-btn');
+      if (!btn) return;
+      selectedRating = parseInt(btn.dataset.val);
+      document.querySelectorAll('.rating-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    });
+
+    function updateCharCount() {
+      const len = document.getElementById('fmessage').value.length;
+      document.getElementById('charCount').textContent = len;
+    }
+
+    function submitFeedback() {
+      const message = document.getElementById('fmessage').value.trim();
+      if (!message) {
+        alert('Please enter your feedback message.');
+        return;
+      }
+
+      const payload = {
+        name: document.getElementById('fname').value.trim(),
+        email: document.getElementById('femail').value.trim(),
+        type: document.getElementById('ftype').value,
+        rating: selectedRating,
+        message,
+        timestamp: new Date().toISOString(),
+        portal: 'InfraConnect SDG9',
+      };
+
+      // Store locally (demo); in production POST to feedback.php
+      const existing = JSON.parse(localStorage.getItem('infraconnect_feedback') || '[]');
+      existing.push(payload);
+      localStorage.setItem('infraconnect_feedback', JSON.stringify(existing));
+
+      console.log('Feedback submitted:', payload);
+
+      // Show success
+      document.getElementById('feedbackForm').style.display = 'none';
+      document.getElementById('successMsg').style.display = 'block';
+    }
+  </script>
+</body>
+</html>

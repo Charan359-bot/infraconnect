@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>InfraConnect – Government Startup & MSME Portal</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="navbar">
+    <div class="nav-inner">
+      <div class="brand">
+        <span class="brand-icon">◈</span>
+        <span class="brand-name">InfraConnect</span>
+        <span class="brand-tag">SDG 9</span>
+      </div>
+      <ul class="nav-links">
+        <li><a href="#schemes" class="nav-link">Schemes</a></li>
+        <li><a href="#infra" class="nav-link">Infrastructure</a></li>
+        <li><a href="#msme" class="nav-link">MSME</a></li>
+        <li><a href="#resources" class="nav-link">Resources</a></li>
+        <li><a href="feedback.html" class="nav-cta">Feedback</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#schemes" onclick="closeMobile()">Schemes</a>
+    <a href="#infra" onclick="closeMobile()">Infrastructure</a>
+    <a href="#msme" onclick="closeMobile()">MSME</a>
+    <a href="#resources" onclick="closeMobile()">Resources</a>
+    <a href="feedback.html">Feedback</a>
+  </div>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-bg-grid"></div>
+    <div class="hero-content">
+      <div class="hero-badge">◉ Aligned with UN SDG 9 · India Open Data</div>
+      <h1 class="hero-title">
+        One Portal.<br/>
+        Every <em>Government</em><br/>
+        Scheme.
+      </h1>
+      <p class="hero-sub">
+        Discover startup grants, MSME schemes &amp; infrastructure programs — all in one place, powered by live government APIs.
+      </p>
+      <div class="hero-search-wrap">
+        <input type="text" id="globalSearch" class="hero-search" placeholder="Search schemes, sectors, ministries…" onkeydown="if(event.key==='Enter') triggerSearch()"/>
+        <button class="search-btn" onclick="triggerSearch()">Search</button>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><span id="statSchemes">—</span><small>Schemes Listed</small></div>
+        <div class="stat"><span>12,000+</span><small>MSMEs Supported</small></div>
+        <div class="stat"><span>36</span><small>States &amp; UTs</small></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="orb orb1"></div>
+      <div class="orb orb2"></div>
+      <div class="floating-card fc1">
+        <span class="fc-icon">🚀</span>
+        <div><strong>Startup India</strong><br/><small>Seed Fund Scheme</small></div>
+      </div>
+      <div class="floating-card fc2">
+        <span class="fc-icon">🏭</span>
+        <div><strong>PLI Scheme</strong><br/><small>₹1.97 Lakh Cr allocated</small></div>
+      </div>
+      <div class="floating-card fc3">
+        <span class="fc-icon">📡</span>
+        <div><strong>BharatNet</strong><br/><small>Rural Broadband</small></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- FILTER BAR -->
+  <section class="filter-bar" id="schemes">
+    <div class="container">
+      <div class="filter-row">
+        <div class="filter-label">Filter by Category</div>
+        <div class="filter-chips" id="filterChips">
+          <button class="chip active" data-cat="all">All</button>
+          <button class="chip" data-cat="startup">Startup</button>
+          <button class="chip" data-cat="msme">MSME</button>
+          <button class="chip" data-cat="infrastructure">Infrastructure</button>
+          <button class="chip" data-cat="digital">Digital India</button>
+          <button class="chip" data-cat="rural">Rural Dev</button>
+          <button class="chip" data-cat="export">Export &amp; Trade</button>
+        </div>
+        <select id="sortSelect" class="sort-select">
+          <option value="default">Sort: Default</option>
+          <option value="az">A → Z</option>
+          <option value="za">Z → A</option>
+          <option value="ministry">By Ministry</option>
+        </select>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCHEMES GRID -->
+  <section class="schemes-section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Government Schemes</h2>
+        <span id="schemeCount" class="count-badge">Loading…</span>
+      </div>
+      <div id="loadingSpinner" class="spinner-wrap">
+        <div class="spinner"></div>
+        <p>Fetching live data…</p>
+      </div>
+      <div class="schemes-grid" id="schemesGrid"></div>
+      <div id="noResults" class="no-results" style="display:none">
+        <p>🔍 No schemes found. Try a different search or filter.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- INFRASTRUCTURE SECTION -->
+  <section class="infra-section" id="infra">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Infrastructure Highlights</h2>
+        <a href="https://data.gov.in" target="_blank" class="view-all">View on data.gov.in ↗</a>
+      </div>
+      <div class="infra-grid" id="infraGrid"></div>
+    </div>
+  </section>
+
+  <!-- MSME SECTION -->
+  <section class="msme-section" id="msme">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">MSME Support Programs</h2>
+      </div>
+      <div class="msme-grid" id="msmeGrid"></div>
+    </div>
+  </section>
+
+  <!-- RESOURCES -->
+  <section class="resources-section" id="resources">
+    <div class="container">
+      <h2 class="section-title">Official Portals &amp; Resources</h2>
+      <div class="resources-grid">
+        <a class="resource-card" href="https://www.startupindia.gov.in" target="_blank">
+          <span class="res-icon">🚀</span>
+          <strong>Startup India</strong>
+          <small>Register, funding &amp; mentorship</small>
+          <span class="res-arrow">↗</span>
+        </a>
+        <a class="resource-card" href="https://msme.gov.in" target="_blank">
+          <span class="res-icon">🏭</span>
+          <strong>MSME Ministry</strong>
+          <small>Schemes &amp; Udyam registration</small>
+          <span class="res-arrow">↗</span>
+        </a>
+        <a class="resource-card" href="https://data.gov.in" target="_blank">
+          <span class="res-icon">📊</span>
+          <strong>data.gov.in</strong>
+          <small>Open Government Data Platform</small>
+          <span class="res-arrow">↗</span>
+        </a>
+        <a class="resource-card" href="https://www.india.gov.in" target="_blank">
+          <span class="res-icon">🇮🇳</span>
+          <strong>National Portal</strong>
+          <small>India.gov.in citizen services</small>
+          <span class="res-arrow">↗</span>
+        </a>
+        <a class="resource-card" href="https://www.digitalindia.gov.in" target="_blank">
+          <span class="res-icon">💻</span>
+          <strong>Digital India</strong>
+          <small>Digital infrastructure programs</small>
+          <span class="res-arrow">↗</span>
+        </a>
+        <a class="resource-card" href="https://pib.gov.in" target="_blank">
+          <span class="res-icon">📰</span>
+          <strong>Press Info Bureau</strong>
+          <small>Official government press releases</small>
+          <span class="res-arrow">↗</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEEDBACK CTA -->
+  <section class="feedback-cta">
+    <div class="container">
+      <div class="cta-inner">
+        <div>
+          <h3>Missing a scheme? Found an error?</h3>
+          <p>Help us improve this portal for every Indian entrepreneur.</p>
+        </div>
+        <a href="feedback.html" class="cta-btn">Share Feedback →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <div class="brand" style="margin-bottom:0.5rem">
+            <span class="brand-icon">◈</span>
+            <span class="brand-name">InfraConnect</span>
+          </div>
+          <p>A citizen-first government information portal aligned with UN SDG 9 – Industry, Innovation &amp; Infrastructure.</p>
+        </div>
+        <div class="footer-links">
+          <strong>Navigate</strong>
+          <a href="#schemes">Schemes</a>
+          <a href="#infra">Infrastructure</a>
+          <a href="#msme">MSME</a>
+          <a href="feedback.html">Feedback</a>
+        </div>
+        <div class="footer-links">
+          <strong>Data Sources</strong>
+          <a href="https://data.gov.in" target="_blank">data.gov.in</a>
+          <a href="https://api.data.gov.in" target="_blank">API Platform</a>
+          <a href="https://startupindia.gov.in" target="_blank">Startup India</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>Built for educational &amp; civic purposes · SDG 9 Project · Data sourced from Government of India Open Data APIs</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
